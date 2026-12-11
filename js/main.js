@@ -236,3 +236,18 @@ function flavorBurst() {
     });
   }
 }
+
+/* Stickers float and tilt on their own loops, out of sync. */
+if (hasGsap && !prefersReducedMotion) {
+  document.querySelectorAll(".sticker").forEach((sticker, index) => {
+    gsap.to(sticker, {
+      y: index === 0 ? -18 : 16,
+      rotation: index === 0 ? "+=6" : "-=6",
+      duration: 2.2 + index * 0.5,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1,
+      delay: 1.2 + index * 0.4,
+    });
+  });
+}
