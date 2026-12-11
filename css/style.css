@@ -63,7 +63,7 @@ img { display: block; max-width: 100%; }
 .hero {
   position: relative; min-height: 100svh;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 96px 20px 44px; text-align: center; overflow: hidden;
+  padding: 80px 20px 30px; text-align: center; overflow: hidden;
 }
 .hero::before {
   content: ""; position: absolute; z-index: 0;
@@ -97,12 +97,12 @@ img { display: block; max-width: 100%; }
 .hero-title {
   font-family: "Archivo Black", sans-serif;
   line-height: 0.82; text-transform: uppercase;
-  margin-top: 26px; position: relative; z-index: 1;
+  margin-top: 18px; position: relative; z-index: 1;
   user-select: none;
 }
 .hero-title .word { display: block; }
-.hero-title .word:first-child { font-size: clamp(56px, 12vw, 180px); }
-.hero-title .word:last-child  { font-size: clamp(76px, 16vw, 240px); }
+.hero-title .word:first-child { font-size: clamp(48px, min(12vw, 15.5vh), 180px); }
+.hero-title .word:last-child  { font-size: clamp(64px, min(16vw, 20.5vh), 240px); }
 .hero-title .letter {
   display: inline-block;
   color: var(--ink);
@@ -116,17 +116,19 @@ img { display: block; max-width: 100%; }
 /* The bag stands in front of the type, slightly tilted. */
 .hero-bag {
   position: relative; z-index: 2;
-  width: clamp(200px, 20.5vw, 295px);
-  margin-top: clamp(-120px, -8.5vw, -56px);
+  width: clamp(180px, min(20.5vw, 26vh), 295px);
+  aspect-ratio: 0.68;
+  margin-top: clamp(-110px, -7.5vw, -48px);
   pointer-events: none;
 }
 .hero-bag .bag {
-  width: 100%; height: auto;
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: contain;
   filter: drop-shadow(0 34px 34px rgba(0,0,0,0.35));
 }
 .hero-bag .bag:not(.is-active) { display: none; }
 
-.hero-bottom { position: relative; z-index: 3; margin-top: 10px; }
+.hero-bottom { position: relative; z-index: 3; margin-top: 4px; }
 .flavor-name {
   font-family: "Archivo Black", sans-serif; text-transform: uppercase;
   font-size: clamp(28px, 4.5vw, 52px); letter-spacing: -0.01em;
@@ -136,7 +138,7 @@ img { display: block; max-width: 100%; }
 .flavor-line { margin-top: 8px; font-size: 16px; font-weight: 700; }
 body[data-flavor="berry-riot"] .flavor-line { color: #fff; }
 
-.flavor-picker { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+.flavor-picker { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
 .flavor-btn {
   font-family: "Inter", sans-serif; font-size: 14px; font-weight: 800;
   letter-spacing: 0.06em; text-transform: uppercase;
