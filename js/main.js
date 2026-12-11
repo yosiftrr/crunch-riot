@@ -77,6 +77,7 @@ function initFlavorPicker() {
       });
 
       swapBag(current, next, () => { switching = false; });
+      flavorBurst();
       current = next;
       document.body.dataset.flavor = next;
       document.getElementById("flavorName").textContent = FLAVORS[next].name;
@@ -138,3 +139,100 @@ document.getElementById("dropForm").addEventListener("submit", (event) => {
     "You are in. First drop alert is yours — stay loud.";
   event.target.reset();
 });
+
+/* Extra motion: parallax, letter wobble, flavor burst, counters.
+   All GSAP, all skipped for reduced-motion users. */
+if (hasGsap && !prefersReducedMotion) {
+  initHeroParallax();
+  initLetterWobble();
+  initCounters();
+}
+
+/* Bag and stickers drift with the mouse, title leans back. */
+function initHeroParallax() {
+  const bagX = gsap.quickTo(".hero-bag", "x", { duration: 0.7, ease: "power3.out" });
+  const titleX = gsap.quickTo(".hero-title", "x", { duration: 1, ease: "power3.out" });
+  const stickerX = gsap.quickTo(".sticker", "x", { duration: 0.9, ease: "power3.out" });
+
+  window.addEventListener("pointermove", (event) => {
+    const x = event.clientX / window.innerWidth - 0.5;
+    bagX(x * 36);
+    titleX(x * -20);
+    stickerX(x * 16);
+  }, { passive: true });
+}
+
+/* Letters keep breathing on a slow wave, and jump on hover. */
+function initLetterWobble() {
+  document.querySelectorAll(".hero-title .letter").forEach((letter, index) => {
+    gsap.to(letter, {
+      y: "+=7",
+      duration: 1.5 + (index % 3) * 0.25,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1,
+      delay: index * 0.09,
+    });
+
+    letter.addEventListener("pointerenter", () => {
+      gsap.fromTo(letter,
+        { scale: 1.22 },
+        { scale: 1, duration: 0.55, ease: "elastic.out(1, 0.35)" });
+    });
+  });
+}
+
+/* Spec numbers count up when they scroll into view. */
+function initCounters() {
+  if (typeof window.ScrollTrigger === "undefined") return;
+
+  document.querySelectorAll(".spec strong").forEach((el) => {
+    const match = el.textContent.match(/^(\d+)(.*)$/);
+    if (!match) return;
+
+    const target = Number(match[1]);
+    const suffix = match[2];
+    const counter = { value: 0 };
+
+    gsap.to(counter, {
+      value: target,
+      duration: 1.2,
+      ease: "power2.out",
+      scrollTrigger: { trigger: el, start: "top 90%", once: true },
+      onUpdate: () => { el.textContent = Math.round(counter.value) + suffix; },
+    });
+  });
+}
+
+/* Confetti burst from the bag on every flavor switch. */
+function flavorBurst() {
+  if (!hasGsap || prefersReducedMotion) return;
+
+  const hero = document.querySelector(".hero");
+  const bag = document.querySelector(".hero-bag").getBoundingClientRect();
+  const heroRect = hero.getBoundingClientRect();
+  const colors = ["#ff2e9a", "#a6f200", "#ffffff", "#111111"];
+
+  for (let i = 0; i < 26; i++) {
+    const piece = document.createElement("span");
+    piece.className = "burst-piece";
+    const size = 7 + Math.random() * 9;
+    piece.style.width = size + "px";
+    piece.style.height = size * (0.5 + Math.random()) + "px";
+    piece.style.background = colors[i % colors.length];
+    piece.style.borderRadius = Math.random() > 0.5 ? "50%" : "3px";
+    piece.style.left = (bag.left - heroRect.left + bag.width / 2) + "px";
+    piece.style.top = (bag.top - heroRect.top + bag.height / 2) + "px";
+    hero.appendChild(piece);
+
+    gsap.to(piece, {
+      x: (Math.random() - 0.5) * 560,
+      y: (Math.random() - 0.72) * 480,
+      rotation: (Math.random() - 0.5) * 540,
+      autoAlpha: 0,
+      duration: 0.9 + Math.random() * 0.5,
+      ease: "power2.out",
+      onComplete: () => piece.remove(),
+    });
+  }
+}

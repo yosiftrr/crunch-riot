@@ -317,3 +317,9 @@ body[data-flavor="berry-riot"] .find-note { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+
+/* Burst pieces that pop when a flavor switches */
+.burst-piece {
+  position: absolute; z-index: 4; pointer-events: none;
+  border: 2px solid #111;
+}
