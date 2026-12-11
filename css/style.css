@@ -323,12 +323,38 @@ body[data-flavor="berry-riot"] .find-note { color: #fff; }
 
 /* ---------- Footer ---------- */
 .footer {
-  display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
-  padding: 30px clamp(20px, 5vw, 64px) 38px;
+  padding: 34px clamp(20px, 5vw, 64px) 44px;
   background: #111; color: #fff;
   font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
 }
-.footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer-row {
+  display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+}
+.footer-row a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer-credit {
+  margin-top: 40px; text-align: center;
+  font-size: 13px; font-weight: 800;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+.credit-sticker {
+  display: inline-block; margin-left: 12px;
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.5px;
+  text-transform: none; vertical-align: middle;
+  color: var(--ink); -webkit-text-stroke: 1.5px #000;
+  text-shadow: 3px 3px 0 rgba(255,255,255,0.9);
+  transform: rotate(-3deg);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s ease;
+}
+.credit-sticker:hover { transform: rotate(2deg) scale(1.1); }
+.credit-arrow {
+  display: inline-block; margin-left: 6px;
+  font-size: 0.55em; vertical-align: super;
+  -webkit-text-stroke: 0; text-shadow: none; color: #fff;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.credit-sticker:hover .credit-arrow { transform: translate(4px, -4px); }
 
 @media (max-width: 900px) {
   .flavor-cards { grid-template-columns: 1fr; max-width: 440px; }
