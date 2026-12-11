@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUNCH RIOT — Chips That Start a Riot</title>
+  <meta name="description" content="CRUNCH RIOT potato chips. Three loud flavors: Acid Lime, Pink Punch and Berry Riot.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-flavor="acid-lime">
+
+  <header class="nav">
+    <a class="logo" href="#">CRUNCH<span>RIOT</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#flavors">Flavors</a>
+      <a href="#story">Story</a>
+      <a href="#find">Find Us</a>
+    </nav>
+    <a class="btn btn-dark" href="#flavors">Grab a Bag</a>
+  </header>
+
+  <main>
+    <section class="hero" id="flavors">
+      <p class="hero-kicker">Limited Drop · Street Snack</p>
+
+      <h1 class="hero-title" aria-label="Crunch Riot">
+        <span class="word" data-word="CRUNCH" aria-hidden="true"></span>
+        <span class="word" data-word="RIOT" aria-hidden="true"></span>
+      </h1>
+
+      <div class="hero-bag" aria-hidden="true">
+        <img class="bag is-active" data-bag="acid-lime" src="assets/bag-acid-lime.webp" alt="">
+        <img class="bag" data-bag="pink-punch" src="assets/bag-pink-punch.webp" alt="">
+        <img class="bag" data-bag="berry-riot" src="assets/bag-berry-riot.webp" alt="">
+      </div>
+
+      <div class="hero-bottom">
+        <p class="flavor-name" id="flavorName">Acid Lime</p>
+        <p class="flavor-line" id="flavorLine">Zesty. Tangy. Loud enough to hear.</p>
+        <div class="flavor-picker" role="tablist" aria-label="Choose a flavor">
+          <button class="flavor-btn is-active" data-flavor-btn="acid-lime" role="tab" aria-selected="true">Acid Lime</button>
+          <button class="flavor-btn" data-flavor-btn="pink-punch" role="tab" aria-selected="false">Pink Punch</button>
+          <button class="flavor-btn" data-flavor-btn="berry-riot" role="tab" aria-selected="false">Berry Riot</button>
+        </div>
+      </div>
+
+      <span class="sticker sticker-left" aria-hidden="true">Extra Crunch</span>
+      <span class="sticker sticker-right" aria-hidden="true">Kettle Cooked</span>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>Extra Crunch</span><i>✦</i><span>Kettle Cooked</span><i>✦</i><span>Limited Drop</span><i>✦</i><span>Street Snack</span><i>✦</i></div>
+        <div class="marquee-group"><span>Extra Crunch</span><i>✦</i><span>Kettle Cooked</span><i>✦</i><span>Limited Drop</span><i>✦</i><span>Street Snack</span><i>✦</i></div>
+        <div class="marquee-group"><span>Extra Crunch</span><i>✦</i><span>Kettle Cooked</span><i>✦</i><span>Limited Drop</span><i>✦</i><span>Street Snack</span><i>✦</i></div>
+        <div class="marquee-group"><span>Extra Crunch</span><i>✦</i><span>Kettle Cooked</span><i>✦</i><span>Limited Drop</span><i>✦</i><span>Street Snack</span><i>✦</i></div>
+      </div>
+    </div>
+
+    <section class="lineup" id="lineup">
+      <p class="section-kicker reveal">Pick Your Riot</p>
+      <h2 class="section-title reveal">THREE WAYS<br>TO GET LOUD</h2>
+      <div class="flavor-cards">
+        <article class="flavor-card card-lime reveal" data-card="acid-lime">
+          <img src="assets/bag-acid-lime.webp" alt="Crunch Riot Acid Lime bag" loading="lazy">
+          <h3>Acid Lime</h3>
+          <p>Zesty, tangy, and sharp enough to wake the whole street.</p>
+          <span class="heat">Heat ●○○</span>
+        </article>
+        <article class="flavor-card card-pink reveal" data-card="pink-punch">
+          <img src="assets/bag-pink-punch.webp" alt="Crunch Riot Pink Punch bag" loading="lazy">
+          <h3>Pink Punch</h3>
+          <p>Sweet first, then the punch lands. Strawberry with a temper.</p>
+          <span class="heat">Heat ●●○</span>
+        </article>
+        <article class="flavor-card card-berry reveal" data-card="berry-riot">
+          <img src="assets/bag-berry-riot.webp" alt="Crunch Riot Berry Riot bag" loading="lazy">
+          <h3>Berry Riot</h3>
+          <p>Dark berries, real chili heat, zero apologies.</p>
+          <span class="heat">Heat ●●●</span>
+        </article>
+      </div>
+      <p class="lineup-note reveal">Tap a bag and the whole page changes its mind.</p>
+    </section>
+
+    <section class="story" id="story">
+      <p class="section-kicker reveal">The Story</p>
+      <h2 class="story-line reveal">Boring chips<br>had it coming.</h2>
+      <p class="story-copy reveal">CRUNCH RIOT started as a limited street drop: kettle-cooked chips, flavors turned all the way up, and packaging loud enough to hear from the next aisle. No quiet snacks. No beige bags. If it does not crunch like it means it, it does not leave the kitchen.</p>
+      <div class="spec-row">
+        <div class="spec reveal"><strong>180g</strong><span>Share-size bag</span></div>
+        <div class="spec reveal"><strong>3</strong><span>Loud flavors</span></div>
+        <div class="spec reveal"><strong>100%</strong><span>Kettle cooked</span></div>
+        <div class="spec reveal"><strong>0</strong><span>Boring bites</span></div>
+      </div>
+    </section>
+
+    <section class="find" id="find">
+      <h2 class="find-title reveal">JOIN<br>THE RIOT</h2>
+      <p class="find-copy reveal">Drops sell out fast. Get the next one before the street does.</p>
+      <form class="find-form reveal" id="dropForm">
+        <input type="email" name="email" required placeholder="your@email.com" aria-label="Email address">
+        <button class="btn btn-dark" type="submit">Alert Me</button>
+      </form>
+      <p class="find-note" id="dropNote">One email per drop. No spam, only crunch.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 CRUNCH RIOT</span>
+    <span>Chips that start a riot</span>
+    <a href="#flavors">Back to top ↑</a>
+  </footer>
+
+  <script src="libs/gsap.min.js"></script>
+  <script src="libs/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
