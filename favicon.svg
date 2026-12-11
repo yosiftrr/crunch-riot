@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#8ee000"/>
+  <text x="32" y="27" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="17" fill="#ff2e9a" stroke="#111" stroke-width="0.8" transform="rotate(-3 32 32)">CR</text>
+  <text x="32" y="50" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="23" fill="#ff2e9a" stroke="#111" stroke-width="0.8" transform="rotate(-3 32 32)">!</text>
+</svg>
