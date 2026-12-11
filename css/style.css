@@ -363,8 +363,9 @@ body[data-flavor="berry-riot"] .game-copy { color: #fff; }
     radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,255,255,0.35), transparent 70%),
     linear-gradient(180deg, rgba(0,0,0,0.14), rgba(0,0,0,0.3));
   box-shadow: 8px 8px 0 #111;
-  touch-action: none; cursor: none;
+  touch-action: none;
 }
+.arena.playing { cursor: none; }
 .arena-hud {
   position: absolute; top: 16px; left: 20px; right: 20px; z-index: 5;
   display: flex; justify-content: space-between;

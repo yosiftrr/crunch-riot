@@ -358,6 +358,7 @@ if (hasGsap && !prefersReducedMotion) {
     score = 0;
     timeLeft = DURATION;
     playing = true;
+    arena.classList.add("playing");
     overlay.hidden = true;
     scratchWrap.hidden = true;
     drops.forEach((drop) => drop.el.remove());
@@ -375,6 +376,7 @@ if (hasGsap && !prefersReducedMotion) {
 
   function endGame(won) {
     playing = false;
+    arena.classList.remove("playing");
     clearInterval(spawnTimer);
     clearInterval(clockTimer);
     drops.forEach((drop) => drop.el.remove());
