@@ -292,7 +292,7 @@ if (hasGsap && !prefersReducedMotion) {
     const x = Math.min(Math.max(clientX - rect.left, 60), rect.width - 60);
     catcher.style.left = x + "px";
   }
-  arena.addEventListener("pointermove", (event) => moveCatcher(event.clientX));
+  arena.addEventListener("pointermove", (event) => { if (playing) moveCatcher(event.clientX); });
 
   function updateHud() {
     scoreEl.textContent = `Chips ${score} / ${TARGET}`;
