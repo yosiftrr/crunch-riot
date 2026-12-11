@@ -85,16 +85,37 @@
     </section>
 
 
-    <section class="meter">
-      <p class="section-kicker reveal">Crunch-O-Meter</p>
-      <h2 class="meter-word reveal" id="meterWord">CRUNCH!</h2>
-      <img class="meter-bag reveal" id="meterBag" src="assets/bag-acid-lime.webp" alt="Crunch Riot bag shaking on the Crunch-O-Meter">
-      <div class="meter-control reveal">
-        <span>Quiet</span>
-        <input type="range" id="meterRange" min="0" max="100" value="35" aria-label="Crunch level">
-        <span>RIOT</span>
+
+    <section class="game" id="game">
+      <p class="section-kicker reveal">Win A Drop Code</p>
+      <h2 class="section-title reveal">CATCH THE<br>CRUNCH</h2>
+      <p class="game-copy reveal">Catch 15 chips in 20 seconds. Dodge the chilies. Win a scratch card with a discount code inside.</p>
+
+      <div class="arena reveal" id="arena">
+        <div class="arena-hud">
+          <span id="gameScore">Chips 0 / 15</span>
+          <span id="gameTime">20s</span>
+        </div>
+        <img class="catcher" id="catcher" src="assets/bag-acid-lime.webp" alt="">
+        <div class="arena-overlay" id="gameOverlay">
+          <p class="overlay-title" id="overlayTitle">Ready?</p>
+          <p class="overlay-copy" id="overlayCopy">Move the bag with your mouse or finger.</p>
+          <button class="btn btn-dark" id="gameStart" type="button">Start Game</button>
+        </div>
       </div>
-      <p class="meter-label reveal" id="meterLabel">Office-crunch level</p>
+
+      <div class="scratch-wrap" id="scratchWrap" hidden>
+        <p class="scratch-title">You won. Scratch it.</p>
+        <div class="scratch-card">
+          <div class="scratch-code">
+            <span>20% OFF</span>
+            <strong id="discountCode">RIOT20</strong>
+          </div>
+          <canvas id="scratchCanvas" width="420" height="210"></canvas>
+        </div>
+        <button class="btn btn-dark" id="copyCode" type="button" hidden>Copy Code</button>
+        <p class="scratch-note" id="scratchNote">Scratch with your mouse or finger to reveal your code.</p>
+      </div>
     </section>
 
     <section class="story" id="story">

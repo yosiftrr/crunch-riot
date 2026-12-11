@@ -252,59 +252,227 @@ if (hasGsap && !prefersReducedMotion) {
   });
 }
 
-/* Crunch-O-Meter: the slider shakes the bag and inflates the word.
-   The bag follows whichever flavor is active in the hero. */
-(function initMeter() {
-  const range = document.getElementById("meterRange");
-  const bag = document.getElementById("meterBag");
-  const word = document.getElementById("meterWord");
-  const label = document.getElementById("meterLabel");
-  if (!range || !bag || !word || !label) return;
 
+/* Catch the Crunch: catch 15 chips in 20 seconds, dodge chilies.
+   Winning reveals a scratch card with a discount code. */
+(function initGame() {
+  const arena = document.getElementById("arena");
+  if (!arena) return;
+
+  const catcher = document.getElementById("catcher");
+  const scoreEl = document.getElementById("gameScore");
+  const timeEl = document.getElementById("gameTime");
+  const overlay = document.getElementById("gameOverlay");
+  const overlayTitle = document.getElementById("overlayTitle");
+  const overlayCopy = document.getElementById("overlayCopy");
+  const startBtn = document.getElementById("gameStart");
+  const scratchWrap = document.getElementById("scratchWrap");
+
+  const TARGET = 15;
+  const DURATION = 20;
+  let playing = false;
+  let score = 0;
+  let timeLeft = DURATION;
+  let spawnTimer = null;
+  let clockTimer = null;
+  let drops = [];
+
+  /* Catcher bag follows the active flavor. */
   const flavorBags = {
     "acid-lime": "assets/bag-acid-lime.webp",
     "pink-punch": "assets/bag-pink-punch.webp",
     "berry-riot": "assets/bag-berry-riot.webp",
   };
   new MutationObserver(() => {
-    bag.src = flavorBags[document.body.dataset.flavor];
+    catcher.src = flavorBags[document.body.dataset.flavor];
   }).observe(document.body, { attributes: true, attributeFilter: ["data-flavor"] });
 
-  const levels = [
-    [15, "Library-safe. Barely a crunch."],
-    [40, "Office-crunch level"],
-    [65, "The whole floor heard that."],
-    [88, "Neighbors are filing a complaint."],
-    [101, "FULL RIOT. Security has been called."],
-  ];
+  function moveCatcher(clientX) {
+    const rect = arena.getBoundingClientRect();
+    const x = Math.min(Math.max(clientX - rect.left, 60), rect.width - 60);
+    catcher.style.left = x + "px";
+  }
+  arena.addEventListener("pointermove", (event) => moveCatcher(event.clientX));
 
-  let shake = null;
-  let burstDone = false;
-
-  function apply() {
-    const value = Number(range.value);
-    label.textContent = levels.find(([max]) => value < max)[1];
-    word.style.transform = `scale(${0.82 + value / 220}) rotate(${(value - 50) / 28}deg)`;
-
-    if (shake) shake.kill();
-    if (hasGsap && !prefersReducedMotion && value > 4) {
-      const amp = value / 9;
-      shake = gsap.to(bag, {
-        x: amp, rotation: amp / 2.4,
-        duration: Math.max(0.035, 0.16 - value / 900),
-        ease: "none", yoyo: true, repeat: -1,
-      });
-    } else {
-      bag.style.transform = "";
-    }
-
-    if (value >= 100 && !burstDone) {
-      burstDone = true;
-      flavorBurst();
-    }
-    if (value < 92) burstDone = false;
+  function updateHud() {
+    scoreEl.textContent = `Chips ${score} / ${TARGET}`;
+    timeEl.textContent = timeLeft + "s";
   }
 
-  range.addEventListener("input", apply);
-  apply();
+  function spawnDrop() {
+    const isChili = Math.random() < 0.22;
+    const drop = document.createElement("div");
+    drop.className = isChili ? "chili-drop" : "chip-drop";
+    const rect = arena.getBoundingClientRect();
+    drop.style.left = (30 + Math.random() * (rect.width - 90)) + "px";
+    arena.appendChild(drop);
+
+    const fall = {
+      el: drop, isChili,
+      y: -60,
+      speed: 2.6 + Math.random() * 2.2 + (DURATION - timeLeft) * 0.09,
+      spin: (Math.random() - 0.5) * 5,
+      angle: Math.random() * 360,
+    };
+    drops.push(fall);
+  }
+
+  function gameLoop() {
+    if (!playing) return;
+    const arenaRect = arena.getBoundingClientRect();
+    const catcherRect = catcher.getBoundingClientRect();
+
+    drops = drops.filter((drop) => {
+      drop.y += drop.speed;
+      drop.angle += drop.spin;
+      drop.el.style.transform = `translateY(${drop.y}px) rotate(${drop.angle}deg)`;
+
+      const dropRect = drop.el.getBoundingClientRect();
+      const caught =
+        dropRect.bottom >= catcherRect.top + 26 &&
+        dropRect.bottom <= catcherRect.top + 96 &&
+        dropRect.right > catcherRect.left + 14 &&
+        dropRect.left < catcherRect.right - 14;
+
+      if (caught) {
+        score = Math.max(0, score + (drop.isChili ? -2 : 1));
+        updateHud();
+        if (hasGsap && !prefersReducedMotion) {
+          gsap.fromTo(catcher, { scale: 1.12 }, { scale: 1, duration: 0.25, ease: "back.out(3)" });
+        }
+        drop.el.remove();
+        if (score >= TARGET) endGame(true);
+        return false;
+      }
+      if (drop.y > arenaRect.height + 70) {
+        drop.el.remove();
+        return false;
+      }
+      return true;
+    });
+
+    if (playing) requestAnimationFrame(gameLoop);
+  }
+
+  function startGame() {
+    score = 0;
+    timeLeft = DURATION;
+    playing = true;
+    overlay.hidden = true;
+    scratchWrap.hidden = true;
+    drops.forEach((drop) => drop.el.remove());
+    drops = [];
+    updateHud();
+
+    spawnTimer = setInterval(spawnDrop, 620);
+    clockTimer = setInterval(() => {
+      timeLeft -= 1;
+      updateHud();
+      if (timeLeft <= 0) endGame(score >= TARGET);
+    }, 1000);
+    requestAnimationFrame(gameLoop);
+  }
+
+  function endGame(won) {
+    playing = false;
+    clearInterval(spawnTimer);
+    clearInterval(clockTimer);
+    drops.forEach((drop) => drop.el.remove());
+    drops = [];
+
+    if (won) {
+      overlayTitle.textContent = "You Win!";
+      overlayCopy.textContent = "Your scratch card is below. Go on, scratch it.";
+      startBtn.textContent = "Play Again";
+      scratchWrap.hidden = false;
+      initScratch();
+      flavorBurst();
+      scratchWrap.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      overlayTitle.textContent = "So Close";
+      overlayCopy.textContent = `You caught ${score} of ${TARGET}. One more run?`;
+      startBtn.textContent = "Try Again";
+    }
+    overlay.hidden = false;
+  }
+
+  startBtn.addEventListener("click", startGame);
+  updateHud();
 })();
+
+/* Scratch layer: paint over the code, erase with the pointer.
+   Past ~45% scratched, the rest clears itself and copy unlocks. */
+function initScratch() {
+  const canvas = document.getElementById("scratchCanvas");
+  const copyBtn = document.getElementById("copyCode");
+  const note = document.getElementById("scratchNote");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+  const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  gradient.addColorStop(0, "#c9c9c9");
+  gradient.addColorStop(0.5, "#f2f2f2");
+  gradient.addColorStop(1, "#a8a8a8");
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#111";
+  ctx.font = "900 30px 'Archivo Black', sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("SCRATCH HERE", canvas.width / 2, canvas.height / 2 + 10);
+
+  copyBtn.hidden = true;
+  note.textContent = "Scratch with your mouse or finger to reveal your code.";
+
+  let scratching = false;
+  let revealed = false;
+
+  function scratchAt(event) {
+    const rect = canvas.getBoundingClientRect();
+    const x = (event.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (event.clientY - rect.top) * (canvas.height / rect.height);
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(x, y, 34, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function checkReveal() {
+    if (revealed) return;
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let clear = 0;
+    for (let i = 3; i < pixels.length; i += 64) {
+      if (pixels[i] === 0) clear += 1;
+    }
+    if (clear / (pixels.length / 64) > 0.3) {
+      revealed = true;
+      canvas.style.transition = "opacity 0.5s ease";
+      canvas.style.opacity = "0";
+      canvas.style.pointerEvents = "none";
+      copyBtn.hidden = false;
+      note.textContent = "Code unlocked. Use it on your first order.";
+    }
+  }
+
+  canvas.style.opacity = "1";
+  canvas.style.pointerEvents = "auto";
+  canvas.onpointerdown = (event) => { scratching = true; scratchAt(event); };
+  let moves = 0;
+  canvas.onpointermove = (event) => {
+    if (!scratching) return;
+    scratchAt(event);
+    moves += 1;
+    if (moves % 14 === 0) checkReveal();
+  };
+  window.onpointerup = () => { if (scratching) { scratching = false; checkReveal(); } };
+
+  copyBtn.onclick = async () => {
+    const code = document.getElementById("discountCode").textContent;
+    try {
+      await navigator.clipboard.writeText(code);
+      copyBtn.textContent = "Copied!";
+    } catch {
+      copyBtn.textContent = code;
+    }
+    setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 2200);
+  };
+}
