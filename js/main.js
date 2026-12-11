@@ -251,3 +251,60 @@ if (hasGsap && !prefersReducedMotion) {
     });
   });
 }
+
+/* Crunch-O-Meter: the slider shakes the bag and inflates the word.
+   The bag follows whichever flavor is active in the hero. */
+(function initMeter() {
+  const range = document.getElementById("meterRange");
+  const bag = document.getElementById("meterBag");
+  const word = document.getElementById("meterWord");
+  const label = document.getElementById("meterLabel");
+  if (!range || !bag || !word || !label) return;
+
+  const flavorBags = {
+    "acid-lime": "assets/bag-acid-lime.webp",
+    "pink-punch": "assets/bag-pink-punch.webp",
+    "berry-riot": "assets/bag-berry-riot.webp",
+  };
+  new MutationObserver(() => {
+    bag.src = flavorBags[document.body.dataset.flavor];
+  }).observe(document.body, { attributes: true, attributeFilter: ["data-flavor"] });
+
+  const levels = [
+    [15, "Library-safe. Barely a crunch."],
+    [40, "Office-crunch level"],
+    [65, "The whole floor heard that."],
+    [88, "Neighbors are filing a complaint."],
+    [101, "FULL RIOT. Security has been called."],
+  ];
+
+  let shake = null;
+  let burstDone = false;
+
+  function apply() {
+    const value = Number(range.value);
+    label.textContent = levels.find(([max]) => value < max)[1];
+    word.style.transform = `scale(${0.82 + value / 220}) rotate(${(value - 50) / 28}deg)`;
+
+    if (shake) shake.kill();
+    if (hasGsap && !prefersReducedMotion && value > 4) {
+      const amp = value / 9;
+      shake = gsap.to(bag, {
+        x: amp, rotation: amp / 2.4,
+        duration: Math.max(0.035, 0.16 - value / 900),
+        ease: "none", yoyo: true, repeat: -1,
+      });
+    } else {
+      bag.style.transform = "";
+    }
+
+    if (value >= 100 && !burstDone) {
+      burstDone = true;
+      flavorBurst();
+    }
+    if (value < 92) burstDone = false;
+  }
+
+  range.addEventListener("input", apply);
+  apply();
+})();
