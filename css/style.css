@@ -16,6 +16,8 @@ body[data-flavor="pink-punch"] { --bg: #ff4aad; --bg-deep: #c4006b; --ink: #a6f2
 body[data-flavor="berry-riot"] { --bg: #4b12b8; --bg-deep: #1e044d; --ink: #a6f200; --accent: #ff2e9a; --glow: rgba(255,46,154,0.6); --ray: rgba(166,242,0,0.14); }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 70px; }
 
 body {
   font-family: "Inter", system-ui, sans-serif;
@@ -170,6 +172,7 @@ body[data-flavor="berry-riot"] .nav-links a { color: #fff; }
   .hero-bag { width: min(56vw, 260px); margin-top: -12px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   body, .hero-title .letter, .logo span { transition: none; }
   .hero::before { animation: none; }
 }
