@@ -11,9 +11,9 @@
 }
 
 /* One loud color world per flavor. Switching flavor swaps these. */
-body[data-flavor="acid-lime"]  { --bg: #9bf000; --bg-deep: #5da800; --ink: #ff2e9a; --accent: #111; --glow: rgba(255,46,154,0.55); --ray: rgba(255,255,255,0.16); }
-body[data-flavor="pink-punch"] { --bg: #ff4aad; --bg-deep: #c4006b; --ink: #a6f200; --accent: #111; --glow: rgba(166,242,0,0.5); --ray: rgba(255,255,255,0.15); }
-body[data-flavor="berry-riot"] { --bg: #4b12b8; --bg-deep: #1e044d; --ink: #a6f200; --accent: #ff2e9a; --glow: rgba(255,46,154,0.6); --ray: rgba(166,242,0,0.14); }
+body[data-flavor="acid-lime"]  { --bg: #9bf000; --bg-deep: #5da800; --ink: #ff2e9a; --glow: rgba(255,46,154,0.55); --ray: rgba(255,255,255,0.16); }
+body[data-flavor="pink-punch"] { --bg: #ff4aad; --bg-deep: #c4006b; --ink: #a6f200; --glow: rgba(166,242,0,0.5); --ray: rgba(255,255,255,0.15); }
+body[data-flavor="berry-riot"] { --bg: #4b12b8; --bg-deep: #1e044d; --ink: #a6f200; --glow: rgba(255,46,154,0.6); --ray: rgba(166,242,0,0.14); }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -181,15 +181,17 @@ body[data-flavor="berry-riot"] .flavor-line { color: #fff; }
 
 body[data-flavor="berry-riot"] .nav-links a { color: #fff; }
 
+/* Confetti pieces that pop from the bag on a flavor switch */
+.burst-piece {
+  position: absolute; z-index: 4; pointer-events: none;
+  border: 2px solid #111;
+}
+
+
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .sticker { display: none; }
   .hero-bag { width: min(56vw, 260px); margin-top: -12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  body, .hero-title .letter, .logo span { transition: none; }
-  .hero::before { animation: none; }
 }
 
 /* ---------- Marquee ---------- */
@@ -332,15 +334,7 @@ body[data-flavor="berry-riot"] .find-note { color: #fff; }
   .flavor-cards { grid-template-columns: 1fr; max-width: 440px; }
   .spec-row { grid-template-columns: 1fr 1fr; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
 
-/* Burst pieces that pop when a flavor switches */
-.burst-piece {
-  position: absolute; z-index: 4; pointer-events: none;
-  border: 2px solid #111;
-}
 
 
 /* ---------- Catch game ---------- */
@@ -441,3 +435,9 @@ body[data-flavor="berry-riot"] .game-copy { color: #fff; }
 .scratch-wrap .btn { margin-top: 24px; cursor: pointer; }
 .scratch-note { margin-top: 16px; font-weight: 700; }
 body[data-flavor="berry-riot"] .scratch-note { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .hero-title .letter, .logo span { transition: none; }
+  .hero::before, .marquee-track { animation: none; }
+}
